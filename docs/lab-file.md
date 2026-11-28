@@ -67,7 +67,7 @@ networks:
 
 machines:
   - name: workstation
-    image: base:latest
+    image: base:6.1.167
     resources: {cpus: 1, mem: 512MiB}
     interfaces:
       - network: office
@@ -76,7 +76,7 @@ machines:
       - path: /home/student/work
         size: 1GiB
   - name: web
-    image: base:latest
+    image: base:6.1.167
     resources: {cpus: 1, mem: 512MiB}
     start_after: [workstation]
     interfaces:
@@ -87,7 +87,7 @@ machines:
         proto: http
         subdomain: site
   - name: grader
-    image: base:latest
+    image: base:6.1.167
     resources: {cpus: 1, mem: 256MiB}
     hidden: true
     interfaces:
@@ -212,10 +212,12 @@ A lab uses at most 8 CPUs and 8 GiB of memory across all its machines. One CPU a
 
 | Form | Example | What it is |
 |---|---|---|
-| `name:tag` | `base:latest` | A platform image. `base:latest` is a Debian machine with a shell, common tools and a `student` user. |
+| `name:tag` | `base:6.1.167` | A platform image. `base` is a Debian machine with a shell, common tools and a `student` user. |
 | `<org>/<name>:<tag>` | `acme/webapp:1.2` | An image your organisation built and pushed with `tqctl image build` and `tqctl image push`. Only your organisation's labs can use it, and your organisation needs image pushing enabled by the platform operator. |
 
 An image the platform does not have is reported when you push, and a session that uses it fails to start.
+
+A platform image's tag names one build: the kernel version, and `-hf01`, `-hf02` for a later fix, such as `base:6.1.167-hf01`. A build never changes, so your lab stays as it is until you move it to a newer tag. Tags such as `latest` move to each new build. A saved lab is tied to the build it ran on, so a lab on a moving tag starts fresh for every student when the image is updated: name a versioned tag.
 
 ## Networks
 
@@ -249,11 +251,11 @@ network:
   subnet: 192.168.50.0/24
 machines:
   - name: client
-    image: base:latest
+    image: base:6.1.167
     resources: {cpus: 1, mem: 512MiB}
     address: 192.168.50.10
   - name: server
-    image: base:latest
+    image: base:6.1.167
     resources: {cpus: 1, mem: 512MiB}
     address: 192.168.50.20
 ```

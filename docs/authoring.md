@@ -71,7 +71,7 @@ network:
 
 machines:
   - name: station
-    image: base:latest
+    image: base:6.1.167
     resources: {cpus: 1, mem: 1024MiB}
 
 # One entry per ::task block below, keyed by the block's id. A script runs in
@@ -143,7 +143,7 @@ network:
 
 machines:
   - name: station
-    image: base:latest
+    image: base:6.1.167
     resources: {cpus: 1, mem: 512MiB}
 
 tasks:
