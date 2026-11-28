@@ -18,9 +18,9 @@ A lab moves through the same steps every time you change it:
 5. **Update** it by editing the folder and pushing again. A published lab stays published.
 
 !!! note "A lab never leaves your organisation"
-    Nobody outside your organisation ever sees your labs: not other organisations, not the public, whatever state the lab is in. Inside your organisation, a draft is for owners only, and publishing shows the lab to your members.
+    Nobody outside your organisation ever sees your labs: not other organisations, not the public, whatever state the lab is in. Inside your organisation, a draft is for owners and teachers only, and publishing shows the lab to your members.
 
-Pushing and publishing need your organisation's publishing permission, which the platform operator grants. Without it, both are refused with "publishing is granted by the platform operator". Starting a session from a local file pushes it first, so it needs the permission too. Validating and unpublishing never do.
+Owners and teachers can push and publish. If tqdm.sh has turned publishing off for your organisation, both are refused with "publishing is granted by the platform operator". Starting a session from a local file pushes it first, so it is refused too. Validating and unpublishing never are.
 
 ## Validate
 
@@ -110,7 +110,7 @@ $ tqctl lab describe find-a-full-disk
 
 ## Publish
 
-A draft is for your organisation's owners: members do not see it. Publishing puts the lab in front of your organisation's members, who can then start it:
+A draft is for your organisation's owners and teachers: members do not see it. Publishing puts the lab in front of your organisation's members, who can then start it:
 
 ```console
 $ tqctl lab publish find-a-full-disk
@@ -130,7 +130,7 @@ Unpublishing returns the lab to a draft:
 $ tqctl lab unpublish find-a-full-disk
 ```
 
-- The lab leaves your members' lists and stays visible to your organisation's owners.
+- The lab leaves your members' lists and stays visible to your organisation's owners and teachers.
 - Sessions that are already running are not touched. Students finish what they started.
 - The lab and its latest version are kept. Publish again whenever you are ready.
 

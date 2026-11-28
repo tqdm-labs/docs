@@ -39,6 +39,16 @@ Check that your session is still running and you selected the right machine. The
 
 "Nothing is answering" means the app is not running yet, or it listens only on `127.0.0.1`. Start it listening on `0.0.0.0` and reload the page. "This link is private" means the link was opened in a browser that has not signed in as someone allowed to open it: select Sign in, or open the link from the Ports panel instead.
 
+## A lab does not start
+
+"The daily lab allowance is used until <time>" means your organisation's daily lab time is spent. Start again after the time shown. "Lab time exhausted" means your own account has no hours left. "Has no free seat" means the organisation is full: ask its owner. "Its plan ended" means the organisation's plan is over. Exams are not counted against the daily allowance.
+
+"Your lab is still being saved. Try again in a minute." means your last session of this lab is still being written. Wait and start it again.
+
+## A lab started fresh
+
+Only a lesson or playground is saved, only its main machine, and only in the place you started it. A lab with several machines is saved only when its author turned saving on. A copy you deleted, one not started for six months, or one that was too large is not kept, and neither is anything beyond your ten saved labs. Run `tqctl saved ls` to see what is kept.
+
 ## Report a problem
 
 Include your operating system, CPU architecture, `tqctl --version`, the command you ran, and the error text. Remove tokens, personal information, and lab content you are not permitted to share. Use the support channel provided by your organisation.

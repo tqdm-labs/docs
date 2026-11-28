@@ -72,6 +72,6 @@ When you no longer need the session:
 $ tqctl session destroy <session-id>
 ```
 
-Ending a session stops its machines. Save any files you need before ending it.
+Ending a session stops its machines. A lesson or playground that saves comes back where you left it at your next start, see [Saved labs](labs.md#saved-labs). Copy out any files you need from a lab that does not.
 
 Continue with [lab sessions](labs.md) or [SSH and port forwarding](connections.md).

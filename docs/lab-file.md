@@ -159,6 +159,7 @@ init script: scripts/init_10_setup.sh on web, timeout 60s
 | `topics` | no | | Up to 8 tags such as `linux` or `kubernetes`: lowercase letters, digits and single hyphens, at most 32 characters each. |
 | `mode` | no | `lesson` | `lesson`, `exam` or `playground`. See [Modes](#modes). |
 | `ttl` | no | `2h` | How long a session lives, as a duration such as `30m`, `1h30m` or `2h`. At most `24h`. |
+| `save` | no | see text | `true` or `false`: whether a lesson or playground is kept for the student's next start. See [Saving a lab](#saving-a-lab). Refused in an exam, which is never saved. |
 
 !!! warning "Lab names are unique across the whole platform"
     A slug belongs to the first organisation that pushes it. A push under a slug another organisation owns is refused with `lab "<slug>" is owned by another organisation`, so choose specific names, for example ones that start with your organisation's name.
@@ -202,7 +203,7 @@ Up to 20 entries.
 | `interfaces` | no | Attach the machine to named networks. See [Networks](#networks). |
 | `start_after` | no | Names of machines that must start before this one. |
 | `expose` | no | Ports reachable from outside the session. See [Exposed ports](#exposed-ports). |
-| `persist` | no | A disk that outlives the session. See [Persistent disk](#persistent-disk). |
+| `persist` | no | An extra disk, saved with the machine. See [Persistent disk](#persistent-disk). |
 | `hidden` | no | `true` runs the machine without ever showing it to the student, for graders and background services. At least one machine must stay visible. |
 
 A lab uses at most 8 CPUs and 8 GiB of memory across all its machines. One CPU and 512 MiB is plenty for most single-machine tasks.
@@ -300,7 +301,7 @@ Students see these ports in the lab page's Ports panel, marked `lab`. They can a
 
 ### Persistent disk
 
-`persist` gives a machine one disk that outlives its sessions:
+`persist` gives a machine one extra disk at a path of your choice:
 
 ```yaml
 persist:
@@ -310,7 +311,33 @@ persist:
 
 - `path` is an absolute folder. It cannot be `/` or a system folder such as `/etc`, `/usr` or `/run`.
 - `size` is from `128MiB` to `32GiB`.
-- The disk is kept when a session is started with a workspace, for example `tqctl session create -f lab.md --workspace <name>`, and comes back in the next session with the same workspace.
+- The disk is saved and comes back with the machine when the lab is saved. See [Saving a lab](#saving-a-lab). A lab that is not saved gets a fresh disk each session.
+
+### Saving a lab
+
+A lesson or playground is saved when its session ends, and the student's next start in the same place continues from it. Only the main machine is saved: the first machine in the file that is not hidden, the one the student works on. Its root disk and its `persist` disk come back. Every other machine starts fresh each session and runs its init scripts again.
+
+| `save` | What happens |
+|---|---|
+| absent, one machine | The lab is saved. |
+| absent, more machines | The lab is not saved. |
+| `true` | The main machine is saved, whatever the number of machines. |
+| `false` | The lab is never saved. |
+
+An exam is never saved, and `save` in an exam is refused. Hidden machines count towards the number of machines.
+
+Put the machine the student works on first, and treat the others as fixtures: targets, servers and helpers the student uses but does not need to change. Where a step changes another machine, say in the lab text that the change is not kept. A task checked on another machine stays passed after a resume, but that machine starts fresh, so do not make a later step depend on what a student did there earlier.
+
+Say `save: true` on a lab of several machines only when the main machine still works beside side machines that are new at every start. A side machine comes back with new SSH host keys and nothing the student did to it. Leave `save` out, and the lab is simply not saved, when:
+
+- the main machine keeps something that names a side machine, such as a `known_hosts` entry, a key or token the side machine made at boot, or a cluster node registration;
+- a side machine's init script needs something that only the main machine's init script provides, because the main machine's init scripts do not run again on a resume.
+
+A resume is a reboot of the saved machine from its disk. What an init script wrote to disk is still there. What it only started is not: a process, a container without a restart policy, a firewall rule, anything under `/run` or `/tmp`. If the machine needs one at every start, have the init script install an enabled systemd unit or give the container a restart policy, or say `save: false`.
+
+A resumed machine also gets a new address unless the lab declares its addresses with `network.subnet` and `address`. Software that wrote its own address to disk may not run again, and a resumed k3s server restarts in a loop. Declare the addresses, or say `save: false`.
+
+A student keeps ten saved labs and a copy is at most 2 GiB. See [Saved labs](labs.md#saved-labs) for what the student sees.
 
 ## Checks
 
@@ -462,3 +489,4 @@ main() {
 | Pictures | 20, 1 MiB each, 8 MiB in total |
 | Init scripts | 20, 64 KiB each, 256 KiB in total |
 | Persistent disk | one per machine, 128 MiB to 32 GiB |
+| Saved copy | 2 GiB, ten saved labs per student |

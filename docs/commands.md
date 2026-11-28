@@ -27,7 +27,7 @@ $ tqctl <command> --help
 | `port-forward` | Forward a local port to a lab machine |
 | `exec` | Run a command on a lab machine |
 | `task ls`, `task check` | Read tasks and run checks |
-| `workspace ls`, `workspace delete`, `workspace release` | Manage retained workspaces |
+| `saved ls`, `saved rm` | List your saved labs, or delete one. See [Saved labs](labs.md#saved-labs) |
 | `update`, `update --check` | Install the latest release, or only say whether a newer one is out |
 
 ## JSON output
